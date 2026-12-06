@@ -1,5 +1,7 @@
 # MersAG_Universal
 
+## Do not use version 4 of the ESP32 board manager it will cause the sketch to fail under Can Bus
+
 Use the Releases section on the righthand side of the repository to download the latest version of our sketch and documentation to your PC. Rather than the <code> CODE </code> button method.
 
 Third party libraries required to be downloaded using the Arduino Library manager.
