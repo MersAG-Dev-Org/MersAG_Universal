@@ -1,4 +1,4 @@
-// Universal 1.0.13
+// Universal 1.0.14
 /*
   2026.01.17 changes: Added second MCP23017, modified CDI
 
@@ -75,7 +75,7 @@ const char configDefInfo[] PROGMEM =
   <group replication=')" N(NUM_NATIVE_IO) R"('>
     <name>ESP32 Native Input or Output pins</name>
     <hints><visibility hideable='yes' hidden='yes' ></visibility></hints>
-    <description>Each pin can be either HIGH or LOW state logic, they can be set as Input, Output, or not used, with 11 end-user options to choose from the dropdown list.</description>
+    <description>Native Pins. Note 1.0.0</description>
     <repname>Pin D16</repname>
     <repname>Pin D17</repname>
     <repname>Pin D18</repname>
@@ -119,7 +119,7 @@ const char configDefInfo[] PROGMEM =
   <group replication=')" N(NUM_MCP) R"('>
     <name>MCP23017 16 channel expander.</name>
     <hints><visibility hideable='yes' hidden='yes' ></visibility></hints>
-    <description>Each pin can be either HIGH or LOW state logic. They can be set as Input(Except for A7 and B7), Output or not used, with 11 end-user options to choose from the dropdown list.</description>
+    <description>MCP expander. Note 2.0.0</description>
     <repname>MCP: on 0x20 </repname>
     <repname>MCP: on 0x21 </repname>
     <repname>MCP: on 0x22 </repname>
@@ -127,11 +127,11 @@ const char configDefInfo[] PROGMEM =
     <string size=')" N(NUM_DESC_SIZE) R"('><name>Description of the boards location</name></string>
     <string size='8'><name>This MCP is </name></string>
     <group replication=')" N(2) R"('>
-      <name>Port banks selector care must be taken when using pins A7 or B7 as they are Outputs only</name>
+      <name>Port banks selector</name>
       <repname>Port A</repname>
       <repname>Port B</repname>
       <group replication=')" N(NUM_MCP_IO_PER_PORT) R"('>
-        <name>Port pins offer the same selections as the native inputs and outputs from the dropdown list</name>
+        <name>Port pins.</name>
         <repname>0</repname>
         <repname>1</repname>
         <repname>2</repname>
@@ -177,18 +177,18 @@ const char configDefInfo[] PROGMEM =
   <group replication=')" N(NUM_PCA) R"('>
     <name>PCA9685 Servos modules</name>
     <hints><visibility hideable='yes' hidden='yes' ></visibility></hints>
-    <description>Care must be taken when supplying the 5 volt power connections to the PCA9685, as many clones do not have reverse polarity protection as adversied.</description>
+    <description>PCA Module. Note 3.0.0</description>
     <repname>PCA: on 0x40 </repname>
     <repname>PCA: on 0x41 </repname>
     <repname>PCA: on 0x42 </repname>
     <string size=')" N(NUM_DESC_SIZE) R"('><name>Description for this PCA boards location</name></string>
     <string size='8'><name>This PCA is </name></string>
     <group replication=')" N(2) R"('>
-    <name> Take note of the numbers in brackets are for channels 8 to 15</name>
+    <name> Channel Selection</name>
       <repname>Channels 0-7</repname>
       <repname>Channels (8-15)</repname>
       <group replication=')" N(NUM_PCA_SERVO_PER_PORT) R"('>
-        <name>Servo pins start 0 to 15 check marking to ensure the servo is on the channel you think.</name>
+        <name>Servo pin.</name>
         <repname>0(8)</repname>
         <repname>1(9)</repname>
         <repname>2(10)</repname>
@@ -202,16 +202,16 @@ const char configDefInfo[] PROGMEM =
           <min>5</min><max>50</max>
           <hints><slider tickSpacing='20' immediate='yes' showValue='yes'> </slider></hints>
         </int>
-        <int size='1'><name>Position 1 (Suggestion Closed). Angles between approximately 0-180 Care must be taken when using the slider in case of damage to turnouts.</name>
+        <int size='1'><name>Position 1 (Suggestion Closed). </name>
           <min>0</min><max>180</max>
           <hints><slider tickSpacing='45' immediate='yes' showValue='yes'> </slider></hints>
         </int>
-        <eventid><name>When consumed, move to this angle</name></eventid>
-        <int size='1'><name>Position 2 (Suggestion Thrown). Angles between approximately 0-180 Care must be taken when using the slider in case of damage to turnouts.</name>
+        <eventid><name>When consumed, move to Postion 1</name></eventid>
+        <int size='1'><name>Position 2 (Suggestion Thrown). </name>
           <min>0</min><max>180</max>
           <hints><slider tickSpacing='45' immediate='yes' showValue='yes'> </slider></hints>
         </int>
-        <eventid><name>When consumed, move to this angle</name></eventid>
+        <eventid><name>When consumed, move to Position 2</name></eventid>
         <group>
           <name>MidPoint Events</name>
           <eventid><name>Sends this event when the servo passes the midpoint moving towards position 2</name></eventid>
