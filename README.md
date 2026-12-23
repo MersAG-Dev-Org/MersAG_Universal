@@ -1,5 +1,7 @@
 # MersAG_Universal
 
+## Version 1.0.14 only changes are to the CDI description fields, to improve when working out what events have been taught to other devices.
+
 ## Do not use version 4 of the ESP32 board manager it will cause the sketch to fail under Can Bus
 
 Use the Releases section on the righthand side of the repository to download the latest version of our sketch and documentation to your PC. Rather than the <code> CODE </code> button method.
